@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Register</title>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+  <div class="bg-white p-8 rounded shadow-md w-96">
+    <h1 class="text-2xl font-bold mb-6 text-center text-gray-800">Register</h1>
+    <form id="registerForm" action="/src/register.html" method="post">
+      <label for="userInput" class="block text-sm font-medium text-gray-700">Username</label>
+      <input id="userInput" type="text" required class="w-full p-3 mb-4 border rounded text-gray-900" />
+      <label for="mailInput" class="block text-sm font-medium text-gray-700">Email</label>
+      <input id="mailInput" type="email" required class="w-full p-3 mb-4 border rounded text-gray-900" />
+      <label for="passInput" class="block text-sm font-medium text-gray-700">Password</label>
+      <input id="passInput" type="password" required class="w-full p-3 mb-4 border rounded text-gray-900" />
+      <label for="confirmInput" class="block text-sm font-medium text-gray-700">Confirm Password</label>
+      <input id="confirmInput" type="password" required class="w-full p-3 mb-4 border rounded text-gray-900" />
+      <label for="dateInput" class="block text-sm font-medium text-gray-700">Date of Birth</label>
+      <input id="dateInput" type="date" required class="w-full p-3 mb-4 border rounded text-gray-900" />
+      <div id="arithmetic-captcha-container" class="space-y-2 mb-4">
+        <label for="arithmetic-answer" class="block text-sm font-medium text-gray-700">Solve the CAPTCHA:</label>
+        <div class="flex items-center space-x-4">
+          <span id="arithmetic-challenge" class="text-lg font-semibold text-gray-800"></span>
+          <button type="button" id="refresh-arithmetic-captcha" title="Refresh CAPTCHA">
+            <img class="h-10" src="https://logosandtypes.com/wp-content/uploads/2024/01/recaptcha.svg" alt="CAPTCHA">
+          </button>
+        </div>
+        <input type="text" id="arithmetic-answer" name="arithmetic-answer" class="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="Enter the answer">
+        <p id="arithmetic-error" class="mt-1 text-sm text-red-500 hidden">Incorrect CAPTCHA answer.</p>
+        <p id="captcha-attempts-error" class="mt-1 text-sm text-red-500 hidden">Too many incorrect attempts. Please refresh the page.</p>
+      </div>
+      <!-- תרגיל: captcha חיצוני (Google reCAPTCHA v2) -->
+      <div class="g-recaptcha mb-4" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh4ny8hqMbI4GSjvQIDx"></div>
+      <button type="submit" class="w-full bg-emerald-500 text-white p-3 rounded hover:bg-emerald-600">Register</button>
+      <a href="login.html" class="block text-right mt-4 text-blue-500 hover:underline">Already have an account? Login</a>
+    </form>
+    <div id="registerMessage" class="mt-2 text-red-500 text-center text-sm"></div>
+  </div>
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <script src="users.js"></script>
+  <script src="captcha.js"></script>
+</body>
+</html>
